@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the smallest order n = 0, both spectral positions used in the conclusion exist on Fin 2.",
+      "clause": "graph-domain",
+      "conclusion": "Under this antecedent the same graph supplies both spectra and the edge degrees on the two sides of the inequality.",
+      "definitions": "SimpleGraph uses an irreflexive symmetric adjacency relation, giving a loopless undirected simple graph on the finite vertex type.",
+      "dependencies": "Mathlib supplies finite simple graphs and connectivity, and an enumeration of the paper's vertices supplies the relabeling equivalence.",
+      "hypotheses": "The antecedent G.Connected imposes the connectivity requirement introduced in §1. Adjacency on the finite carrier admits a decidability instance.",
+      "nonvacuity": "The complete graph on Fin (n + 2) is connected for every natural n and satisfies the modeled graph hypotheses.",
+      "quantifiers": "Each finite order N ≥ 2 has N = n + 2 for a natural n. The quantifier includes every simple graph on that carrier.",
+      "scope_and_credit": "The graph domain comes from Cazenave's §1 and applies in full to the corpus inequality displayed as Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On K₂ the first entry of the ordered adjacency list (1, −1) is 1. Repeated eigenvalues keep all their entries.",
+      "clause": "adjacency-spectrum",
+      "conclusion": "The index 0 selects the largest algebraic eigenvalue of the adjacency matrix, which is λ₁ in the notation of §1.",
+      "definitions": "Mathlib assigns the real Hermitian adjacency matrix its full eigenvalue list. The function eigenvalues₀ is antitone and enumerates the roots of the characteristic polynomial with multiplicity.",
+      "dependencies": "Mathlib's SimpleGraph.isHermitian_adjMatrix and Matrix.IsHermitian.eigenvalues₀ supply the ordered real adjacency spectrum.",
+      "hypotheses": "Symmetry of undirected adjacency makes the real adjacency matrix Hermitian. Fin.cast only transports the index along the equality of cardinalities.",
+      "nonvacuity": "An admissible carrier has at least two vertices, so its adjacency spectrum is nonempty and its first position is defined.",
+      "quantifiers": "The adjacency spectrum is taken separately for every graph of the quantified order, and its first entry is used throughout.",
+      "scope_and_credit": "This is the adjacency invariant defined by Cazenave in §1 and used on the left of Conjecture 4 in §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K₂ the ordered list is (2, 0), so μ₂ = 0. Each occurrence of a repeated eigenvalue occupies its own position.",
+      "clause": "laplacian-spectrum",
+      "conclusion": "Zero-based index 1 gives μ₂, the second entry of the decreasing ordinary Laplacian spectrum used on the right of the conjecture.",
+      "definitions": "Mathlib defines lapMatrix as the diagonal matrix of vertex degrees minus the adjacency matrix. Its Hermitian eigenvalues₀ are in decreasing order with multiplicity.",
+      "dependencies": "Mathlib's SimpleGraph.isHermitian_lapMatrix supplies the Hermitian matrix for eigenvalues₀. The index transport preserves position 1.",
+      "hypotheses": "Both matrices in D − A use the identical vertex carrier and adjacency. The lower bound on the graph order supplies index 1.",
+      "nonvacuity": "Every admissible graph yields a real Hermitian Laplacian of order at least two, so a second entry always exists.",
+      "quantifiers": "The second largest ordinary Laplacian eigenvalue is selected for every graph in the original range, including all graphs of order two.",
+      "scope_and_credit": "Cazenave defines the ordinary Laplacian in §1. The frozen definition agrees with the lapEig reused by the TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K₂ has one edge whose two endpoints have degree one, and its sum equals one. Swapping the endpoints of any edge preserves its term.",
+      "clause": "randic-index",
+      "conclusion": "The symmetry of multiplication makes the chosen weight well defined on unordered edges, and the finite sum gives R.",
+      "definitions": "Each unordered edge contributes 1 divided by the nonnegative real square root of the product of its endpoint degrees.",
+      "dependencies": "Mathlib's edgeFinset and Sym2.lift realize the unordered edge sum, and Real.sqrt implements the nonnegative square root.",
+      "hypotheses": "The edge condition gives positive degrees at both endpoints. The vertex degree counts neighbors in the same simple graph.",
+      "nonvacuity": "Connectedness and order at least two ensure that the graph has an edge. For each member of edgeFinset the square root is positive.",
+      "quantifiers": "For each admissible graph the sum ranges over its full edge finset, with one term for each unordered adjacent pair.",
+      "scope_and_credit": "The summand is the Randić index stated in Cazenave's §1. The frozen definition follows the TrureTuring encoding of that edge weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the source's example K₂ the comparison is 1 ≤ 1 + 0. For larger orders both spectral indices are also valid.",
+      "clause": "inequality",
+      "conclusion": "The proposition compares the real numbers in the positive direction λ₁ ≤ R + μ₂, including equality.",
+      "definitions": "The left term is the first adjacency eigenvalue. The right side adds the full Randić edge sum to the second ordinary Laplacian eigenvalue.",
+      "dependencies": "The inequality uses the three definitions in the frozen target. The corresponding positive proof uses the pinned TrureTuring theorem.",
+      "hypotheses": "The hypotheses are the graph conventions from the start of §1. The universal quantifier and connectedness antecedent impose the stated range.",
+      "nonvacuity": "The K₂ instance of this universally quantified assertion satisfies the antecedent and gives the equality witnessed in the paper.",
+      "quantifiers": "The displayed bound holds separately on each connected graph of every order at least two, with the same G in all three terms.",
+      "scope_and_credit": "Conjecture 4 is #112951 of the corpus presented in Cazenave's v1. The independent Lean settlement is CazenaveRandicSpectralBound.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2042f06849748726b72517569cde8f814893af8017e9a3b887246d68709e9e4",
+  "repository": "lean4human/L4H-20261209-113740-F237-CazenaveConjecture4RandicSpectralBound",
+  "reviewer_operation": "site-review-3swibksq4QNoRCDg9OTftoWeLclzPXCusHO-lGjLuYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned original states Conjecture 4 (#112951) in §7, p. 11. Section 1, p. 1, fixes the class of connected simple undirected graphs of finite order at least two, the ordered adjacency and ordinary Laplacian spectra, and the Randić index. The frozen manuscript reproduces these conventions and the displayed bound. Relabeling any N-vertex graph by Fin (n + 2) for n = N − 2 preserves the graph conditions, the two characteristic polynomials, and the unordered edge weights. The Lean indices 0 and 1 therefore recover λ₁ and μ₂, and the proposition has precisely the inequality direction displayed in the paper. K₂ is an attained equality in the admitted domain. The paper presents this as a conjecture and the Lean settlement is separately credited.",
+  "source_digest": "be5ddf539903774a617af6ad147a5157894a4583f4ff6ca5c8989da22230bfab",
+  "target_id": "proposition"
+}
