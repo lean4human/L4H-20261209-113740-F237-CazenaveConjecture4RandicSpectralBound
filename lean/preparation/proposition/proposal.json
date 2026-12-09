@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite simple undirected connected graph with at least two vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1$ be the largest eigenvalue of the adjacency matrix $A$ of $G$.",
+      "id": "adjacency-spectrum",
+      "lean_fragment": "(G.isHermitian_adjMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu_2$ be the second largest eigenvalue, counted with multiplicity, of the ordinary Laplacian $L=D-A$, where $D$ is the diagonal degree matrix.",
+      "id": "laplacian-spectrum",
+      "lean_fragment": "(G.isHermitian_lapMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Randić index is $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$, where $d_u$ is the degree of $u$ and each unordered edge is counted once.",
+      "id": "randic-index",
+      "lean_fragment": "Finset.sum G.edgeFinset (fun e =>\n    Sym2.lift\n      ⟨fun u v : Fin n => 1 / Real.sqrt ((G.degree u : ℝ) * (G.degree v : ℝ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every such graph satisfies $\\lambda_1\\le R+\\mu_2$?",
+      "id": "inequality",
+      "lean_fragment": "CazenaveConjecture4.adjEig G (0 : Fin (n + 2)) ≤\n        CazenaveConjecture4.randic G + CazenaveConjecture4.lapEig G (1 : Fin (n + 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c4fc97ec6894a4aa640cc52ffb0cba9489d665f5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full positive conjecture uniformly in the number of vertices, with the ordinary Laplacian and one summand per unordered edge.",
+      "credit": "Tristan Cazenave records corpus entry #112951 as Conjecture 4 and notes equality on K₂. The conjecture corpus is credited to Elie Duhamel and Tristan Cazenave. The Lean settlement is the TrureTuring declaration CazenaveRandicSpectralBound.result.",
+      "motivation": "The inequality relates the largest adjacency eigenvalue to the Randić edge weights and the second largest ordinary Laplacian eigenvalue. The complete graph on two vertices realizes equality.",
+      "statement": "Let $\\lambda_1$ be the largest eigenvalue of the adjacency matrix $A$ of $G$. Let $\\mu_2$ be the second largest eigenvalue, counted with multiplicity, of the ordinary Laplacian $L=D-A$, where $D$ is the diagonal degree matrix. The Randić index is $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$, where $d_u$ is the degree of $u$ and each unordered edge is counted once. Is it true that every such graph satisfies $\\lambda_1\\le R+\\mu_2$?",
+      "title": "Cazenave’s Conjecture 4 on the adjacency spectral radius, Randić index and Laplacian spectrum"
+    },
+    "zh": {
+      "contribution": "Lean 目标对所有至少有两个顶点的有限简单无向连通图陈述原猜想，采用普通拉普拉斯矩阵，每条无向边恰计一次。",
+      "credit": "Tristan Cazenave 将猜想语料库的第 112951 条列为猜想 4，并指出二阶完全图取等。语料库归于 Elie Duhamel 和 Tristan Cazenave，Lean 解答归于 TrureTuring 的 CazenaveRandicSpectralBound.result 声明。",
+      "motivation": "该不等式将邻接矩阵最大特征值与 Randić 指数及普通拉普拉斯矩阵的第二大特征值联系起来。二阶完全图取等。",
+      "statement": "设 $\\lambda_1$ 为 $G$ 的邻接矩阵 $A$ 的最大特征值，$\\mu_2$ 为普通拉普拉斯矩阵 $L=D-A$ 按重数计的第二大特征值，其中 $D$ 为度数对角矩阵。Randić 指数为 $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$，其中 $d_u$ 为顶点 $u$ 的度数，每条无序边恰计一次。每个这样的图是否都满足 $\\lambda_1\\le R+\\mu_2$？",
+      "title": "Cazenave 关于邻接谱半径、Randić 指数与拉普拉斯谱的猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-113740-F237-CazenaveConjecture4RandicSpectralBound",
+  "review_scope": {
+    "boundary_cases": "For n = 0 the graph K₂ has adjacency spectrum (1, −1), Laplacian spectrum (2, 0) and Randić index 1, giving equality. A repeated eigenvalue occupies its ordinary number of places in the sorted list.",
+    "correspondence": {
+      "conclusion": "The largest adjacency eigenvalue is at most the sum of the Randić index and the second largest ordinary Laplacian eigenvalue.",
+      "correspondence": "Relabeling the vertices as Fin (n + 2) induces a bijection of edges and permutation similarities of both matrices. It preserves connectivity, degrees, and the three invariants. Zero-based indices 0 and 1 select λ₁ and μ₂.",
+      "definitions": "The real adjacency and ordinary degree-minus-adjacency Laplacian matrices use the same graph. Each real spectrum is ordered by decreasing eigenvalue with multiplicity. The Randić index sums inverse square roots of products of endpoint degrees over unordered edges.",
+      "hypotheses": "The graph is finite, simple, undirected and connected and has at least two vertices. Decidable adjacency is available on this finite vertex set.",
+      "reviewer": "site-review-3swibksq4QNoRCDg9OTftoWeLclzPXCusHO-lGjLuYU",
+      "scope": "The target is the full Conjecture 4 in Cazenave's v1 paper. Cazenave presents the entry from the Duhamel–Cazenave corpus. The later Lean proof is credited to the TrureTuring declaration CazenaveRandicSpectralBound.result.",
+      "source_statement": "Tristan Cazenave, Lemmas and Conjectures in Spectral Graph Theory, arXiv:2611.03879v1, §7, p. 11, Conjecture 4 (#112951). The graph and invariant conventions are in §1, p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Spectrum and Mathlib.Combinatorics.SimpleGraph.LapMatrix. These provide both Hermitian spectra. The graph edge finset and Sym2 supply unordered edge indexing.",
+    "domains": "The graph ranges over every order at least two via Fin (n + 2). Both matrices, the Randić sum and the inequality use real scalars.",
+    "nonvacuity": "Complete graphs supply connected graphs at every permitted order. Ordered spectral indices exist because the order is at least two. Adjacency makes both endpoints of each summand have positive degree.",
+    "preparer": "site-publication-c4fc97ec6894a4aa640cc52ffb0cba9489d665f5",
+    "reviewer": "site-review-3swibksq4QNoRCDg9OTftoWeLclzPXCusHO-lGjLuYU",
+    "source_sha256": "be5ddf539903774a617af6ad147a5157894a4583f4ff6ca5c8989da22230bfab",
+    "target_digest": "1de04d22a98ae481978106c4f5dd574e688f4dc76d1d61d929af7235284b32fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristan Cazenave"
+    ],
+    "locator": "§7, Conjecture 4 (#112951), p. 11. “Conjecture 4 (#112951). $\\lambda_1 \\le R+\\mu_2$.” §1, p. 1, “Setting and notation,” opening paragraph and the three bullets defining the invariants.",
+    "path": "README.md",
+    "prior_credit": "Tristan Cazenave presents #112951 from the corpus of Elie Duhamel and Tristan Cazenave and records equality for the two-vertex complete graph. The TrureTuring dossier identifies D5.S3.Combinatorics.SpectralGraph.CazenaveRandicSpectralBound.result as the Lean proof over all graph orders in the conjecture.",
+    "revision": "c4fc97ec6894a4aa640cc52ffb0cba9489d665f5",
+    "sha256": "be5ddf539903774a617af6ad147a5157894a4583f4ff6ca5c8989da22230bfab"
+  },
+  "source_digest": "be5ddf539903774a617af6ad147a5157894a4583f4ff6ca5c8989da22230bfab",
+  "sources": {
+    "README.md": {
+      "sha256": "be5ddf539903774a617af6ad147a5157894a4583f4ff6ca5c8989da22230bfab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\n\n/-!\nThe graph invariants follow the TrureTuring formalization of Cazenave's\nConjecture 4 (Apache-2.0).\n-/\n\n/-- Adjacency eigenvalues in decreasing algebraic order, with multiplicity. -/\nnoncomputable def CazenaveConjecture4.adjEig {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n  (G.isHermitian_adjMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)\n\n/-- Ordinary Laplacian eigenvalues in decreasing order, with multiplicity. -/\nnoncomputable def CazenaveConjecture4.lapEig {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n  (G.isHermitian_lapMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)\n\n/-- Randić index summed over the unordered edges of the graph. -/\nnoncomputable def CazenaveConjecture4.randic {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ :=\n  Finset.sum G.edgeFinset (fun e =>\n    Sym2.lift\n      ⟨fun u v : Fin n => 1 / Real.sqrt ((G.degree u : ℝ) * (G.degree v : ℝ)),\n        fun u v => congrArg (fun t : ℝ => 1 / Real.sqrt t)\n          (mul_comm (G.degree u : ℝ) (G.degree v : ℝ))⟩ e)\n\n/-- Cazenave's Conjecture 4 (corpus entry 112951) for every graph order at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →\n      CazenaveConjecture4.adjEig G (0 : Fin (n + 2)) ≤\n        CazenaveConjecture4.randic G + CazenaveConjecture4.lapEig G (1 : Fin (n + 2))\n",
+    "state": "preparing",
+    "target_digest": "1de04d22a98ae481978106c4f5dd574e688f4dc76d1d61d929af7235284b32fa"
+  },
+  "target_id": "proposition"
+}
